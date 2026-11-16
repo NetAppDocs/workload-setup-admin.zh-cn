@@ -481,6 +481,217 @@ NOTE: AWS GovCloud 不支持 AWS Cost Explorer，因此您不需要这些权限�
 ====
 
 
+==== 从存储 IAM 策略中删除权限的影响
+
+出于安全原因，您可能需要从存储 IAM 策略中删除一些权限。下表描述了从每个策略中删除权限的影响。
+
+.查看、规划和分析权限
+[%collapsible]
+====
+[cols="2,3,3"]
+|===
+| 权限 | 目的 | 删除后的影响 
+
+
+| FSx：可对FileSystems进行情况分类 | 发现并显示文件系统配置 | 无文件系统可见 
+
+
+| FSx：可对卷进行分过程 | 列出卷及其属性 | 未显示卷 
+
+
+| FSx：讲解StorageVirtualMachine | 列出 Storage VM、协议、DNS 配置 | SVM 未显示 
+
+
+| FSx：对备份进行了分过程 | 列出可用备份 | 备份信息不可用 
+
+
+| FSx：ListTagsForResource | 显示资源标签 | 标记缺失 
+
+
+| fsx:DescribeSharedVpcConfigurations | 检测共享 VPC 部署 | 共享 VPC 信息不可用 
+
+
+| fsx:DescribeS3AccessPointAttachments | 列出卷上的 S3 接入点 | 缺少 S3 接入点信息 
+
+
+| s3:GetAccessPoint | 检索 S3 接入点详细信息 | 访问点详细信息不可用 
+
+
+| CloudWatch：GetMetricData | 检索性能和容量指标 | 仪表板和图表为空 
+
+
+| CloudWatch：GetMetricStatistics | 容量利用率监控 | 容量管理功能已禁用 
+
+
+| EC2：Describe实例 | 使用 FSx 存储发现计算工作负载 | 工作负载拓扑不完整 
+
+
+| EC2：Describe卷 | 用于存储比较的 EBS 卷发现 | 节省分析不完整 
+
+
+| EC2：Describe | 网络上下文的 VPC 枚举 | VPC 选择不可用 
+
+
+| EC2：Describe子网 | 放置决策的子网枚举 | 子网选择不可用 
+
+
+| EC2：Describe安全性组 | 安全组发现和验证 | 缺少安全组信息 
+
+
+| EC2：Describe RouteTables | 网络路由映射 | 路由信息不可用 
+
+
+| EC2：Describe网络接口 | 网络接口发现 | 连接检查已降级 
+
+
+| elasticfilesystem:DescribeFileSystems | 用于迁移和节省分析的 EFS 发现 | EFS 不包括在节省中 
+
+
+| ce:获取成本和使用情况 | 用于节省计算的成本数据 | 成本分析不可用 
+
+
+| ce:GetTags | 成本分配标签查询 | 基于标签的成本视图失败 
+|===
+资源范围：所有资源(`*`）。这些是只读的 Describe/Get/List 操作。
+
+====
+.操作和修复权限
+[%collapsible]
+====
+操作和修复权限支持卷生命周期、备份管理、S3 访问点、元数据目录和 AI 支持的事件分析。
+
+资源范围：所有资源(`*`），但以标记为条件的 CloudTrail 操作除外 `netapp-fsxs3-metadata=journal`。
+
+
+NOTE: AI 推理使用您的 Bedrock 推理配置文件在您的 AWS 帐户中运行。不会将任何数据发送到您的帐户之外进行 AI 诊断。
+
+[cols="2,3,3"]
+|===
+| 权限 | 目的 | 删除后的影响 
+
+
+| FSx：CreateVolume | 创建新卷 | 卷创建不可用 
+
+
+| fsx：删除卷 | 删除卷 | 无法删除卷 
+
+
+| fsx：更新文件系统 | 修改吞吐量和存储容量 | 文件系统更新和自动容量管理已禁用 
+
+
+| fsx：更新存储虚拟机 | 修改 SVM 设置 | SVM 配置更改不可用 
+
+
+| FSx：UpdateVolume | 修改卷大小、分层和 QoS | 卷修改不可用 
+
+
+| fsx:创建备份 | 创建按需备份 | 手动备份创建不可用 
+
+
+| fsx：从备份创建卷 | 从备份还原卷 | 从备份还原不可用 
+
+
+| fsx：删除备份 | 删除备份 | 备份删除不可用 
+
+
+| fsx:TagResource / fsx:UntagResource | 管理 FSx 资源标记 | 标记操作失败 
+
+
+| fsx:CreateAndAttachS3AccessPoint | 在卷上创建 S3 访问点 | S3 接入点创建不可用 
+
+
+| fsx:DetachAndDeleteS3AccessPoint | 从卷中删除 S3 访问点 | S3 接入点删除不可用 
+
+
+| s3:CreateAccessPoint / s3:DeleteAccessPoint | S3 接入点生命周期 | S3 接入点操作失败 
+
+
+| s3:TagResource / s3:UntagResource / s3:ListTagsForResource | S3 资源标记 | S3 标签操作失败 
+
+
+| s3:GetObjectTagging / s3:ListBucket | 查询元数据目录内容 | 元数据目录查询已降级 
+
+
+| bedrock:InvokeModel / bedrock:InvokeModelWithResponseStream | 人工智能驱动的分析和诊断 | AI 分析功能不可用 
+
+
+| bedrock:ListInferenceProfiles / bedrock:GetInferenceProfile | 枚举可用的 AI 模型 | 无法配置 AI 功能 
+
+
+| s3tables:CreateTableBucket / s3tables:CreateTable / s3tables:CreateNamespace | 创建元数据目录结构 | 元数据目录创建失败 
+
+
+| s3tables:GetTable / s3tables:GetTableBucket / s3tables:GetNamespace / s3tables:GetTableMetadataLocation | 读取元数据目录配置 | 元数据目录读取失败 
+
+
+| s3tables:PutTableData / s3tables:GetTableData | 写入和读取元数据目录条目 | 元数据目录操作失败 
+
+
+| s3tables:ListTables / s3tables:ListNamespaces / s3tables:ListTableBuckets | 枚举元数据目录对象 | 元数据目录导航失败 
+
+
+| s3tables：UpdateTableMetadataLocation | 更新目录元数据指针 | 目录位置更新失败 
+
+
+| s3tables:ListTagsForResource / s3tables:TagResource | 元数据目录标记 | 目录标记操作失败 
+
+
+| cloudtrail:PutEventSelectors / cloudtrail:GetEventSelectors | 元数据目录更改日志记录 | 目录日志记录不可用 
+|===
+====
+.文件系统创建权限
+[%collapsible]
+====
+文件系统创建权限允许配置和取消配置 FSx for ONTAP 文件系统和存储 VM。
+
+[cols="2,3,3"]
+|===
+| 权限 | 目的 | 删除后的影响 
+
+
+| FSx：CreateFileSystem | 配置新的 FSx for ONTAP 文件系统 | 文件系统创建不可用 
+
+
+| fsx：删除文件系统 | 删除文件系统 | 文件系统删除不可用 
+
+
+| FSx：CreateStorageVirtualMachine | 创建 Storage VM | SVM 创建不可用 
+
+
+| fsx：删除存储虚拟机 | 删除 Storage VM | SVM 删除不可用 
+
+
+| fsx:TagResource / fsx:UntagResource | 创建期间标记资源 | 未标记的已创建资源 
+
+
+| 公里：CreateGrant | 允许 FSx 使用您的 KMS 密钥进行静态加密 | 加密文件系统创建失败 
+
+
+| kms:DescribeKey / kms:ListKeys / kms:ListAliases | 枚举可供选择的 KMS 密钥 | KMS 密钥选择器为空 
+
+
+| IAM：CreateServiceLinkedIn | 创建 FSx 服务链接角色（一次性） | 如果角色不存在，则第一个文件系统创建失败 
+
+
+| ec2:CreateSecurityGroup / ec2:CreateTags | 为新文件系统创建安全组 | 文件系统创建失败 
+
+
+| EC2：描述卷状态 | 验证基础存储运行状况 | 运行状况检查已降级 
+
+
+| ec2:AuthorizeSecurityGroupEgress / ec2:AuthorizeSecurityGroupIngress | 配置 ONTAP 访问的安全组规则 | 网络规则未应用 
+
+
+| ec2:RevokeSecurityGroupEgress / ec2:RevokeSecurityGroupIngress | 删除时清除安全组规则 | 陈旧的规则仍然存在 
+
+
+| EC2：DeleteSecurityGroup | 删除文件系统时移除安全组 | 孤立的安全组 
+|===
+资源范围：安全组修改操作（授权、撤销、删除）仅限于标记为 `AppCreator=NetappFSxWF`的资源。
+
+====
+
+
 [[permissions-for-database-workloads]]
 === 数据库工作负载的权限
 

@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: create-link.html 
 keywords: connect, connection, link, lambda link, associate link, create link, authenticate link 
-summary: 您可以创建和管理链接，以提供 NetApp Workload Factory 帐户与一个或多个 FSx for ONTAP 文件系统之间的信任关系和连接。 
+summary: 创建 Lambda 链接，将其与 FSx for ONTAP 文件系统关联，并验证链接以连接 Workload Factory 帐户以进行高级 ONTAP 管理。 
 ---
-= 使用 Lambda 链接连接到 FSx for ONTAP 文件系统
+= 使用 Lambda 链接将 Workload Factory 连接到 FSx for ONTAP
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
@@ -20,7 +20,7 @@ link:links-overview.html["详细了解链接"]。
 
 您可以在定义 FSx for ONTAP 文件系统时在帐户中创建链接。您可以使用该文件系统的链接，也可以将其用于其他 FSx for ONTAP 文件系统。您也可以稍后为文件系统关联链接。
 
-链接需要身份验证。您可以使用 Workload Factory 凭据服务中存储的凭据或 AWS Secrets Manager 中存储的凭据对链接进行身份验证。每个链接只支持一种身份验证方法。例如，如果选择使用 AWS Secrets Manager 进行链接身份验证，则以后无法更改身份验证方法。
+链接需要身份验证。您可以使用存储在 Workload Factory 凭据服务或 AWS Secrets Manager 中的凭据对链接进行身份验证。每个链接仅支持一种身份验证方法。例如，如果您选择使用 AWS Secrets Manager 进行链接身份验证，则以后无法更改身份验证方法。
 
 
 NOTE: 使用 Console 代理时不支持 AWS Secrets Manager。
@@ -32,15 +32,15 @@ NOTE: 使用 Console 代理时不支持 AWS Secrets Manager。
 
 关联新链接包括创建和关联链接。
 
-您有两个选项可以在此工作流程中创建链接——自动或手动。如果您有 AWS GovCloud 帐户，则必须手动创建新链接。
+您可以在此工作流程中自动或手动创建链接。如果您有 AWS GovCloud 帐户，则必须手动创建新链接。
 
-* 自动：通过 Workload Factory 创建具有自动注册功能的链接。自动创建的链接需要 Workload Factory 自动化的令牌，并且 CloudFormation 代码是短暂的。它最多只能使用六个小时。
-* 手动：使用 Codebox 中的 CloudFormation 或 Terraform 通过手动注册创建链接。代码将持续存在，让您有更多时间完成此操作。这在与 Security 和 DevOps 等不同团队合作时非常有用，这些团队可能需要首先授予完成链接创建所需的权限。
+* 自动：通过 Workload Factory 创建具有自动注册功能的链接。自动创建的链接需要用于 Workload Factory 自动化的令牌。该 CloudFormation 代码有效期较短，最长可达 6 小时。
+* 手动：使用 Codebox 中的 CloudFormation 或 Terraform 创建具有手动注册的链接。此代码会保留，让您有更多时间来完成此操作。在与 Security 和 DevOps 等团队合作时，此选项非常有用，这些团队可能需要首先授予完成链接创建所需的权限。
 
 
 .开始之前
-* 您应考虑将使用哪个链接创建选项。
-* 您需要在 Workload Factory 中至少拥有一个 FSx for ONTAP 文件系统。要发现 FSx for ONTAP 文件系统，您必须拥有一个 AWS 账户，该账户具有 FSx for ONTAP 实例的权限，以及link:https://docs.netapp.com/us-en/workload-setup-admin/add-credentials.html#overview["在 Workload Factory 中添加凭据"^]对存储管理具有 _view、planning 和 analysis_ 权限。
+* 决定使用哪个链接创建选项。
+* 在 Workload Factory 中，您至少需要一个 FSx for ONTAP 文件系统。要发现 FSx for ONTAP 文件系统，您必须拥有一个 AWS 帐户，该帐户具有 FSx for ONTAP 实例的权限，并且 link:https://docs.netapp.com/us-en/workload-setup-admin/add-credentials.html#overview["在 Workload Factory 中添加凭据"^] 具有存储管理的 _查看、规划和分析_ 权限。
 * 必须在与 FSx for ONTAP 文件系统关联的安全组中开放以下端口，以实现链路连接。
 +
 ** 对于 NetApp Workload Factory 控制台：端口 443 (HTTPS)
@@ -164,13 +164,13 @@ Workload Factory 基于 FSx for ONTAP 文件系统自动检索 AWS 帐户、位�
 +
 您可以在"事件"页面上监控链接创建状态。这应该不超过五分钟。
 
-. 返回 Workload Factory 界面，您将看到该链接已与 FSx for ONTAP 文件系统关联。
+. 返回 Workload Factory 界面。该链接与 FSx for ONTAP 文件系统关联。
 
 
 --
 .手动创建
 --
-您可以使用 Codebox 中的两个基础架构即代码 (IaC) 工具创建链接：CloudFormation 或 Terraform。使用此选项，您可以从 AWS CloudFormation 中提取链接的 ARN，并在此处进行报告。Workload Factory 会为您手动注册链接。
+您可以使用 Codebox 中的两个基础架构即代码（IaC）工具创建链接：CloudFormation 或 Terraform。您可以从 AWS CloudFormation 提取链接的 ARN，并将其输入 Workload Factory 控制台。Workload Factory 为您手动注册链接。
 
 .步骤
 . 使用其中一个 link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["控制台体验"^] 登录。
@@ -209,7 +209,7 @@ Workload Factory 基于 FSx for ONTAP 文件系统自动检索 AWS 帐户、位�
 
 
 .. *标签*：（可选）添加要与此链接关联的任何标签，以便更轻松地对资源进行分类。例如，您可以添加一个标识此链接由 FSx for ONTAP 文件系统使用的标签。
-.. *链接注册*：选择 CloudFormation 或 Terraform 以获取有关如何注册链接的说明，并按照说明进行操作。
+.. *链接注册*：选择 CloudFormation 或 Terraform，然后按照说明注册链接。
 +
 启动时，CloudFormation 模板会向 Lambda 授予三项权限。Workload Factory 在使用链接时会使用这些权限。
 
@@ -246,34 +246,36 @@ Workload Factory 将链接与 FSx for ONTAP 文件系统关联。您可以执行
 
 .步骤
 . 使用其中一个 link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["控制台体验"^] 登录。
-. 选择菜单 image:workloads-menu-icon.png["汉堡菜单图标用于导航到存储、EDA、AI、数据库、VMware 和管理等工作负载。"] ，然后选择*存储*。
-. 在存储菜单中，选择 *FSx for ONTAP*。
-. 从 *FSx for ONTAP* 中，选择要关联链接的文件系统的操作菜单，然后选择 *Associate link*。
-. 在关联链接页面中，选择*关联现有链接*，选择该链接，然后选择*继续*。
-. 选择身份验证模式。
+. 选择菜单 image:workloads-menu-icon.png["汉堡菜单图标用于导航到存储、EDA、AI、数据库、VMware 和管理等工作负载。"] ，然后选择*Administration*。
+. 在"Administration"菜单中，选择"Links"。
+. 在链接页面中，选择*创建并关联链接*。
+. 在关联链接对话框中，为第 1 步（共 3 步）提供以下内容：
 +
-** NetApp Workload Factory：输入两次密码。
-** AWS Secrets Manager：输入密钥 ARN。
+** *AWS 帐户*：选择要关联链接的 AWS 帐户。
+** *区域*：选择链接的区域。
+** *VPC*：选择要关联链接的 VPC。
+** *FSx for ONTAP 文件系统*：选择一个或多个要与链接关联的文件系统。
+
+
+. 选择*继续*执行第 2 步（共 3 步）。
+. 为第 2 步（共 3 步）提供以下内容：
 +
-验证密钥 ARN 是否包含以下键值对，但 _filesystemID_ 是可选的。
+** 选择*关联现有链接*。
+** *链接名称*：选择链接。
 
+
+. 选择*继续*执行第 3 步（共 3 步）。
+. 选择身份验证模式。输入每个文件系统的身份验证模式详细信息。
 +
-*** filesystemID = FSx_filesystem_id （可选）
-*** user = FSx_user
-*** password = user_password
-+
-
-NOTE: 使用 AWS Secrets Manager 进行身份验证需要用户，要么是您提供的 _FSx_user_，要么是在 FSx for ONTAP 文件系统上创建的其他用户。如果您未提供用户，则默认用户为 `fsxadmin`。
+** *Workload Factory*：输入密码两次。
+** *AWS Secrets Manager*：输入密钥 ARN。
 
 
-
-
-
-. 选择 * 应用 * 。
+. 选择 *Authenticate*。
 
 
 .结果
-链接与 FSx for ONTAP 文件系统关联。您可以执行高级 ONTAP 操作。
+该链接与 FSx for ONTAP 文件系统相关联。您可以执行高级 ONTAP 操作。
 
 .相关信息
 link:links-overview.html#when-a-link-is-required["详细了解链接"]。
@@ -311,7 +313,7 @@ link:links-overview.html#when-a-link-is-required["详细了解链接"]。
 问题描述:: 密码不包含用于文件系统身份验证的有效 ONTAP 凭据。
 +
 --
-*解决方案* ：提供可在 AWS Secrets Manager 中对 FSx for ONTAP 文件系统进行身份验证的凭据。
+*解决方案*：在 AWS Secrets Manager 中，提供可对 FSx for ONTAP 文件系统进行身份验证的凭据。
 
 --
 

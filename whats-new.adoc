@@ -2,16 +2,62 @@
 sidebar: sidebar 
 permalink: whats-new.html 
 keywords: 'what"s new, features, new, release notes, enhancements, fixes' 
-summary: 了解 Workload Factory 管理功能（如云提供商凭据、Codebox 增强功能等）的新增功能。 
+summary: 查看 NetApp Workload Factory 管理的新功能和增强功能，包括云提供商凭据和 Codebox 更新。 
 ---
-= NetApp Workload Factory 管理功能的新增功能
+= NetApp Workload Factory 管理中的新增功能
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
 
 
 [role="lead"]
-了解 Workload Factory 管理功能（如云提供商凭据、Codebox 增强功能等）的新增功能。
+了解 NetApp Workload Factory 中的新增和增强管理功能，例如云提供商凭据和 Codebox，以便在设置和管理 Workload Factory 时利用新功能。
+
+
+
+[[26-november-2026]]
+== 2026年11月26日
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== 编辑自定义控制面板标题和描述
+
+您可以从仪表板目录或仪表板视图中编辑自定义仪表板的标题和描述，以便在仪表板发生变化时保持其准确性。这两个字段都是必填字段，两个仪表板可以具有相同的标题。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["了解如何管理自定义仪表板"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== 将多个 FSx for ONTAP 文件系统与链接相关联
+
+现在，您可以在一个工作流中将多个 FSx for ONTAP 文件系统与新建或现有链接关联，而无需为每个文件系统重复执行关联操作。您可以通过为每个文件系统输入 ONTAP 凭据，或将相同凭据应用于多个文件系统来验证链接。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["了解如何将链接与 FSx for ONTAP 文件系统关联"]
+
+
+
+[[26-november-2026]]
+== 2026年11月26日
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== 编辑自定义控制面板标题和描述
+
+您可以从仪表板目录或仪表板视图中编辑自定义仪表板的标题和描述，以便在仪表板发生变化时保持其准确性。这两个字段都是必填字段，两个仪表板可以具有相同的标题。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["了解如何管理自定义仪表板"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== 将多个 FSx for ONTAP 文件系统与链接相关联
+
+现在，您可以在一个工作流中将多个 FSx for ONTAP 文件系统与新建或现有链接关联，而无需为每个文件系统重复执行关联操作。您可以通过为每个文件系统输入 ONTAP 凭据，或将相同凭据应用于多个文件系统来验证链接。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["了解如何将链接与 FSx for ONTAP 文件系统关联"]
 
 
 

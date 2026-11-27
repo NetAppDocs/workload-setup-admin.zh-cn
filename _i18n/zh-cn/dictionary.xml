@@ -985,7 +985,6 @@
   <block id="23f4fbebbe0125e9fa4a06e2e7e8b9fc" category="list-text">使用 Workload Factory 控制台定义要执行的操作后，复制 Codebox 中的 API 代码。</block>
   <block id="8c308624c961296988a91695046fff26" category="list-text">使用 Workload Factory 控制台定义要执行的操作后，将 AWS CLI 复制到 Codebox 中。</block>
   <block id="6e9cd110581bdd8427e1caca1ab0a668" category="list-text">使用 Workload Factory 控制台定义要执行的操作后，从 Codebox 下载 Terraform 代码。</block>
-  <block id="8e11dbed1edcb7cf815a9454ba0f0315" category="doc">NetApp Workload Factory 管理功能的新增功能</block>
   <block id="a41dd7aa7d921f9f0881a705d3679e6c" category="section-title">2025年10月6日</block>
   <block id="7fe837fc0a93acdad81da1d440ee3fd2" category="section-title">2025年10月5日</block>
   <block id="516a4939962d11e39f0fbf438b454931" category="summary">登录并设置NetApp Workload Factory 后，您可以创建和管理 FSx for ONTAP文件系统，并使用其他 Workload Factory 功能。</block>
@@ -1319,7 +1318,6 @@
   <block id="2c18ddd8b06b4ef1ba84f543d572dc20" category="cell">每月成本报告</block>
   <block id="e3e28d348f2fd8f74a410b0565f54037" category="cell">您的帐户的每月成本汇总，显示支出趋势、异常变化以及 FSx for ONTAP 文件系统的最佳节省机会。</block>
   <block id="e298f728c751f07eb265d52e8b508cc2" category="cell">成本报告</block>
-  <block id="f983e68b5fe658be13decdbe22777f19" category="summary">了解 Workload Factory 管理功能（如云提供商凭据、Codebox 增强功能等）的新增功能。</block>
   <block id="3bb5ae684d139ecc39b584ffe9e6033b" category="paragraph">NetApp Workload Factory 通知服务包括复制延迟通知。</block>
   <block id="bdd14b3b036670ed34f9ec4d3b52c70c" category="section-title">支持 AWS GovCloud (US) 账户</block>
   <block id="bc2438830b45cc61abad63e0b037a228" category="paragraph">现在，您可以在 Workload Factory 中创建 AWS GovCloud (US) 账户。此账户类型仅使用 AWS US GovCloud 端点和区域进行设置和操作。凭据和机密保留在 GovCloud 中。支持 GovCloud (US) 区域。</block>
@@ -1645,19 +1643,8 @@
   <block id="4f9abf683fceb68d04e55eccea1aef30" category="paragraph">Workload Factory 改进了凭据和链接的入门体验，使入门更加简便。创建账号并登录后，在任何工作负载图块（例如 *Storage*）中选择 *Get started*，下一页将逐步引导您完成设置过程。</block>
   <block id="1641126472d40ab162e3acf05ac611ba" category="section-title">2026年8月30日</block>
   <block id="65050310e57f3790fef3c72eb48d33fe" category="doc">链接为何有益</block>
-  <block id="87251eaee5bfd306ceab7bcacfbf47f6" category="paragraph">NetApp Workload Factory 链接在 Workload Factory 帐户与一个或多个 FSx for ONTAP 文件系统之间创建信任关系和连接。这允许您直接通过 ONTAP REST API 调用来监控和管理某些文件系统功能，而这些功能无法通过 Amazon FSx for ONTAP API 获得。</block>
-  <block id="8db5475a47ce008ca4a3d502a243007d" category="paragraph">链接非常有用，因为它们允许 Workload Factory 执行通过 Amazon FSx for ONTAP API 本机不可用的操作。链接可实现高级 ONTAP 功能和自动化，从而增强对 FSx for ONTAP 文件系统的管理。</block>
-  <block id="abca8c391b472ef4e80c6577b5d5eb2a" category="paragraph">以下是使用链接的一些好处：</block>
-  <block id="bf5b08a19bccddd5697b54218eb442dd" category="list-text">该链接使 NetApp Console 能够将 ONTAP 命令直接发送到您的 FSx for ONTAP 文件系统，从而带来超出 AWS 原生提供的高级 ONTAP 功能。</block>
-  <block id="92d3d2d26bd62a6b2959d23585ef12a2" category="list-text">链接利用 AWS Lambda 来执行代码以响应事件。这种无服务器方法消除了对 VPC 中运行实例的依赖。</block>
   <block id="87684df341e5a7d9f280a7bdf2048a6e" category="section-title">链接的运作方式</block>
-  <block id="5abd3a6ae198e27e4c8402463411560f" category="paragraph">链接利用 AWS Lambda。Lambda 执行代码以响应事件，并自动管理该代码所需的计算资源。您创建的链接是您 NetApp 帐户的一部分，它们与 AWS 帐户相关联。</block>
-  <block id="e721a1904dd1a2a54d259deb8d176230" category="paragraph">创建链接后，您可以将其与一个或多个 FSx for ONTAP 文件系统相关联。每个文件系统只能关联到同一 NetApp 帐户中的一个链接。如果您有多个 NetApp 帐户，则可以将单个文件系统与不同 NetApp 帐户下的其他链接相关联。</block>
-  <block id="0d369015d5a60606bb8b6330f6c1030f" category="paragraph">您可以在 Workload Factory 中从存储工作负载创建和关联链接。</block>
-  <block id="7869cf138befae7f7af03581af782724" category="paragraph">您可以使用 Workload Factory 凭据服务中存储的凭据或 AWS Secrets Manager 中存储的凭据对链接进行身份验证。Workload Factory 不支持更改身份验证模式。</block>
-  <block id="81fccfd8b7cc4d87c0978527048afe60" category="paragraph">支持 GovCloud 账户的链接连接。Workload Factory 使用 GovCloud 身份验证密钥，允许通过 GovCloud 批准的机制安全、无代理地访问 FSx for ONTAP 操作。</block>
   <block id="66096c22a6220952b7aef731ef78c167" category="section-title">费用</block>
-  <block id="2ec62661c871c6dda5bcd49be8cea521" category="paragraph">Lambda 执行的每笔事务都会产生费用。由于 Lambda 充当两个系统之间的代理，因此当 Lambda 向文件系统上的 ONTAP REST API 发送请求时，以及当它将响应发送回 Workload Factory 时，都会产生费用。</block>
   <block id="0ab8cd7f04804af6d53be93ef7bd5345" category="inline-link-macro">详细了解与使用 AWS Lambda 相关的成本</block>
   <block id="70f0040e444997fbb4beeeae8bd03d34" category="paragraph"><block ref="70f0040e444997fbb4beeeae8bd03d34" category="inline-link-macro-rx"></block></block>
   <block id="8cd69d367e2dbdfca9ec0b55ba13baec" category="section-title">需要链接时</block>
@@ -1673,28 +1660,17 @@
   <block id="0ff428418a3d64cc69a6ee68906a8959" category="list-text">为自定义保护 SLA 创建和管理快照策略</block>
   <block id="c92f4938531f7fd55dc831a93892d29a" category="list-text">用于自动容量管理的 Inode 管理增强功能</block>
   <block id="3b5c7e283e0b752d51311178d3fa06f1" category="list-text">用于弹性扩展的卷自动增长</block>
-  <block id="6cdde78d80d6fbbd8f3706a9bcac599e" category="list-text">克隆创建和管理，用于即时、就地数据克隆</block>
-  <block id="7cacd07dfdd5c4feadcbf23d19f9972d" category="list-text">直接从 ONTAP 显示其他指标，例如 ONTAP 版本</block>
-  <block id="f22e542eda471e2702ed07136761fd6c" category="list-text">显示Storage VM和集群LIF详细信息，包括角色、端点、节点、IP地址和状态</block>
   <block id="86030a79fe9a63670fc44ac2aa712502" category="doc">了解 NetApp Workload Factory 中的 Codebox 自动化</block>
   <block id="e730dacf98fdefc31c79fa8f3de18e2b" category="doc">NetApp Workload Factory 的控制台体验</block>
   <block id="78a68b00b0b76cc261abe8e56546683d" category="doc">在 NetApp Workload Factory 中创建自定义仪表板</block>
-  <block id="d1b55cbdf6e8ca176a53229f6dc39afc" category="summary">您可以创建和管理链接，以提供 NetApp Workload Factory 帐户与一个或多个 FSx for ONTAP 文件系统之间的信任关系和连接。</block>
-  <block id="37b002845528ac0296b86d28bb71e5a5" category="doc">使用 Lambda 链接连接到 FSx for ONTAP 文件系统</block>
   <block id="5ba5b0aebf03129e0be728e866a2b27b" category="paragraph">要执行高级 ONTAP 管理操作，请设置您的 Workload Factory 帐户与一个或多个 FSx for ONTAP 文件系统之间的连接。这包括关联新的和现有的 Lambda 链接，并对链接进行身份验证。通过链接关联，您可以直接从 FSx for ONTAP 文件系统监控和管理某些无法通过 Amazon FSx for ONTAP API 使用的功能。</block>
   <block id="95254aef509d2d84e8ee7dd3052d1b61" category="paragraph"><block ref="97608ab403cabf20e3bcac439aacde61" category="inline-link-macro-rx"></block>。</block>
   <block id="eb72702456cb13d975ccfacb15b610d0" category="paragraph">链接使用 AWS Lambda 执行代码以响应事件并自动管理该代码所需的计算资源。您创建的链接是您 NetApp 帐户的一部分，它们与 AWS 帐户相关联。</block>
   <block id="de753f9064c7210624293a7c1d1e13f9" category="paragraph">您可以在定义 FSx for ONTAP 文件系统时在帐户中创建链接。您可以使用该文件系统的链接，也可以将其用于其他 FSx for ONTAP 文件系统。您也可以稍后为文件系统关联链接。</block>
-  <block id="8525c310ff1b921b05db83eb21ea6be7" category="paragraph">链接需要身份验证。您可以使用 Workload Factory 凭据服务中存储的凭据或 AWS Secrets Manager 中存储的凭据对链接进行身份验证。每个链接只支持一种身份验证方法。例如，如果选择使用 AWS Secrets Manager 进行链接身份验证，则以后无法更改身份验证方法。</block>
   <block id="6b7123710c1d7db8c41a9ececb7ce5dd" category="admonition">使用 Console 代理时不支持 AWS Secrets Manager。</block>
   <block id="2c1b9e7969c6e96f38bd871fc9f26ae1" category="section-title">关联新链接</block>
   <block id="05a2e668e80fd3ace12e9585ebc06578" category="paragraph">关联新链接包括创建和关联链接。</block>
-  <block id="0d9cf45fb23b4088730f72dd43be4a9b" category="paragraph">您有两个选项可以在此工作流程中创建链接——自动或手动。如果您有 AWS GovCloud 帐户，则必须手动创建新链接。</block>
-  <block id="fa1694d04e308a581d5d23c44b278491" category="list-text">自动：通过 Workload Factory 创建具有自动注册功能的链接。自动创建的链接需要 Workload Factory 自动化的令牌，并且 CloudFormation 代码是短暂的。它最多只能使用六个小时。</block>
-  <block id="952da3361b1e3ca5daa8c23a39780e18" category="list-text">手动：使用 Codebox 中的 CloudFormation 或 Terraform 通过手动注册创建链接。代码将持续存在，让您有更多时间完成此操作。这在与 Security 和 DevOps 等不同团队合作时非常有用，这些团队可能需要首先授予完成链接创建所需的权限。</block>
-  <block id="758ce486f132a2978be7ecfbcd518afa" category="list-text">您应考虑将使用哪个链接创建选项。</block>
   <block id="d6305b17d1542122d978c37db15fd5d3" category="inline-link-macro">在 Workload Factory 中添加凭据</block>
-  <block id="4c4658c6e6bcc607d3d1e8c00d38f9b6" category="list-text">您需要在 Workload Factory 中至少拥有一个 FSx for ONTAP 文件系统。要发现 FSx for ONTAP 文件系统，您必须拥有一个 AWS 账户，该账户具有 FSx for ONTAP 实例的权限，以及<block ref="a253a365fdf90416889360c06d5b56a2" category="inline-link-macro-rx"></block>对存储管理具有 _view、planning 和 analysis_ 权限。</block>
   <block id="d7a33a9350fbc2bb6f775eabf85866de" category="list-text">必须在与 FSx for ONTAP 文件系统关联的安全组中开放以下端口，以实现链路连接。</block>
   <block id="3b6158401b21fd0fabd6f75b8d9c8c23" category="list-text">对于 NetApp Workload Factory 控制台：端口 443 (HTTPS)</block>
   <block id="64153de607e9925466a905a664c31502" category="list-text">对于 CloudShell 和 FSx for ONTAP 应急管理系统 (EMS) 事件分析：端口 22 (SSH)</block>
@@ -1723,33 +1699,21 @@
   <block id="bab25954c067653929b889d687bcb718" category="paragraph">此时将显示"重定向到 CloudFormation"对话框，说明如何从 AWS CloudFormation 服务创建链接。</block>
   <block id="c602cdf8533ce956e9f326890f6d8723" category="list-text">选择*继续*以打开 AWS Management Console，然后登录到此 FSx for ONTAP 文件系统的 AWS 帐户。</block>
   <block id="4e4d4587b3d4f525dd0bfabd81edb7d7" category="paragraph">启动时，CloudFormation 模板会向 Lambda 授予三项权限。Workload Factory 在使用链接时会使用这些权限。</block>
-  <block id="4d4e41a17abafe417449016add2ee0bd" category="list-text">选择 *Create stack*，然后选择 *Continue*。</block>
   <block id="6f0344b8291b1471c971ba88374dce8a" category="paragraph">您可以在"事件"页面上监控链接创建状态。这应该不超过五分钟。</block>
-  <block id="7580bfe7832e708a7a254e231956ba42" category="list-text">返回 Workload Factory 界面，您将看到该链接已与 FSx for ONTAP 文件系统关联。</block>
   <block id="a85b3f8e5456d47e8056e0372aeccb2a" category="open-title">手动创建</block>
-  <block id="325013ba9d083d4d579a01c87b58a749" category="paragraph">您可以使用 Codebox 中的两个基础架构即代码 (IaC) 工具创建链接：CloudFormation 或 Terraform。使用此选项，您可以从 AWS CloudFormation 中提取链接的 ARN，并在此处进行报告。Workload Factory 会为您手动注册链接。</block>
   <block id="7b8171c19525234afed5066a22d0bdbe" category="list-text">在"创建链接"页面上，选择"手动创建"，然后从"代码框"中选择 CloudFormation 或 Terraform。</block>
   <block id="bf419e3bcb855d67fd85a99f9a55eb97" category="list-text">在详细信息和凭据下，提供以下内容：</block>
   <block id="d37d952a78337c053485a61317b953df" category="list-text">*AWS Secrets Manager*：始终为 GovCloud 账户启用。其他账户可选。允许 Workload Factory 从 AWS Secrets Manager 获取 FSx for ONTAP 访问凭据。</block>
   <block id="f3a06ea1d47de2a4216fe3fd53364d24" category="list-text">*用户提供的*：选择此选项可将指定的 Lambda 执行角色及其附加策略分配给 Lambda 链接。Lambda 权限策略需要以下权限。<block ref="e6b67e3118c0caaf2206ab3d3fba8d67" prefix=" " category="inline-code"></block> 权限仅在使用 AWS Secrets Manager 时才需要。</block>
-  <block id="1ca9512c09f6b26312a475fda293b54a" category="list-text">*链接注册*：选择 CloudFormation 或 Terraform 以获取有关如何注册链接的说明，并按照说明进行操作。</block>
   <block id="1425c9b22ae63851bbaa938ebc0a967d" category="list-text">成功创建堆栈后，将 Lambda ARN 粘贴到 Workload Factory 控制台的文本框中。Workload Factory 基于 FSx for ONTAP 文件系统自动检索 AWS 帐户、位置和安全组。</block>
   <block id="47dfa5e12270c73140e2f3dc8b32a020" category="paragraph">Workload Factory 将链接与 FSx for ONTAP 文件系统关联。您可以执行高级 ONTAP 操作。</block>
   <block id="48457d7f94975228307244f863f96fee" category="section-title">将现有链接与适用于 ONTAP 的 FSx 文件系统关联</block>
   <block id="0b1685216b81bbd8b7a0d6bb09435f98" category="paragraph">创建链接后，将其与一个或多个 FSx for ONTAP 文件系统关联。</block>
   <block id="757a7ffb20a279d7239febb013141ad5" category="list-text">选择菜单 <block ref="d1917ed039a7bd34b3d1373e5ffc5ece" category="inline-image-macro-rx" type="image"></block> ，然后选择*存储*。</block>
   <block id="c9183e42d9edf5bc557a95d0fcd830f8" category="list-text">在存储菜单中，选择 *FSx for ONTAP*。</block>
-  <block id="40be05127ecd2439f7ee7256f055873a" category="list-text">从 *FSx for ONTAP* 中，选择要关联链接的文件系统的操作菜单，然后选择 *Associate link*。</block>
-  <block id="447f36846a239be6be0faf7dc1fa0364" category="list-text">在关联链接页面中，选择*关联现有链接*，选择该链接，然后选择*继续*。</block>
-  <block id="5b5b11575f2a0c06c832b5cbd1c6dcfe" category="list-text">选择身份验证模式。</block>
   <block id="219e99148dae7112d47eedc1f49517ae" category="list-text">NetApp Workload Factory：输入两次密码。</block>
   <block id="b9000423f3d632810a4d8c3550eb4119" category="list-text">AWS Secrets Manager：输入密钥 ARN。</block>
-  <block id="64c7a4783273d9e14ea971d0631f7ac8" category="paragraph">验证密钥 ARN 是否包含以下键值对，但 _filesystemID_ 是可选的。</block>
-  <block id="1023373ba9dff02b999882804d6dc2ef" category="list-text">filesystemID = FSx_filesystem_id （可选）</block>
-  <block id="508e0beab9fc0c907eb4adcaa7a736f7" category="list-text">user = FSx_user</block>
   <block id="db1e2f706f83d7a3a9a03793db05422a" category="list-text">password = user_password</block>
-  <block id="0dcf8b4e3476c0545950d4d61acb625c" category="admonition">使用 AWS Secrets Manager 进行身份验证需要用户，要么是您提供的 _FSx_user_，要么是在 FSx for ONTAP 文件系统上创建的其他用户。如果您未提供用户，则默认用户为<block ref="679500f227997b45be97e3ca8115c678" prefix=" " category="inline-code"></block>。</block>
-  <block id="3179fc8078925ef0503270fd907af44c" category="paragraph">链接与 FSx for ONTAP 文件系统关联。您可以执行高级 ONTAP 操作。</block>
   <block id="eb3eec333eedf15738e12e55e183cdb7" category="paragraph"><block ref="c7c8a4154bf78f63993b7572e6143221" category="inline-link-macro-rx"></block>。</block>
   <block id="db9a0ca8d6bb6376ddaad7f254b049aa" category="section-title">对 AWS Secrets Manager 链接身份验证问题进行故障排除</block>
   <block id="642facf67e0ad311eee88b3ab8381590" category="list-text">问题描述</block>
@@ -1763,7 +1727,6 @@
   <block id="91a73bc4f293d9fc4712c2770316ae08" category="list-text">filesystemID = FSx_filesystem_id</block>
   <block id="316509fcb5a8d1b5e1280f3f64c594f2" category="list-text">username = FSx_user</block>
   <block id="ecc4c534126952c05eb3829106343643" category="list-text">密码不包含用于文件系统身份验证的有效 ONTAP 凭据。</block>
-  <block id="b94462bb135856834e40d9c982dbbc8b" category="paragraph">*解决方案* ：提供可在 AWS Secrets Manager 中对 FSx for ONTAP 文件系统进行身份验证的凭据。</block>
   <block id="a1a55503b2e2620707db2868ccc2fe24" category="doc">获取有关 NetApp Workload Factory 的帮助</block>
   <block id="1d85daa8d058598d6553a1e930e88b37" category="doc">了解 NetApp Workload Factory 中的自定义仪表板</block>
   <block id="4d29eb8c304c032e0b8ec00fb7e0ae46" category="summary">Workload Factory 链接在 Workload Factory 账户与一个或多个 FSx for ONTAP 文件系统之间创建信任关系和连接。</block>
@@ -1934,7 +1897,6 @@
   <block id="ba309604a791da2fbf6b620fc085c387" category="paragraph">默认情况下，这两个选项都处于关闭状态，以保持回复的简洁性。当您需要提高透明度或对代理行为进行故障排除时，请将其打开。</block>
   <block id="cd9b6d5e3d6f46f09890d134dcd76b6f" category="list-text">在*代理设置*页面上，转到*详细级别*部分。</block>
   <block id="5af9190832e86a39b32955d77e972b2e" category="list-text">选择要启用的详细选项。</block>
-  <block id="17f306dd010c4f9182635b5f5e336fa1" category="paragraph">Workload Factory 包含多项 AI 支持的功能，可增强您的使用体验，例如 Ask Me、AI 代理、自定义仪表板、Rule builder 以及适用于 EMS、数据库日志和延迟的分析器。</block>
   <block id="cbdbc1bacc2d0ff55d93219e225f857a" category="list-text">关闭所有 AI 功能。用户将无法再使用 Ask Me、AI Agent、分析器、自定义仪表板、规则生成器或其他 AI 驱动的工具。</block>
   <block id="c04236280596e42d063458cddb934506" category="list-text">AI 代理</block>
   <block id="3189c2a21a0d40fdf4391d22fec8b33c" category="inline-link-macro">了解 AI 代理</block>
@@ -1991,7 +1953,6 @@
   <block id="fdb1959aef23285e43fe2cdcd4f28fee" category="paragraph">控制对 Workload Factory 中 AI 功能的访问。您可以关闭 AI 功能或使用由 NetApp 或您的组织管理的 AWS Bedrock。</block>
   <block id="6f5403c75b81b8b52cd43cae97fcf772" category="list-text">客户管理的 Bedrock</block>
   <block id="c18ad30e2ef4050c256483f9a51ad2de" category="list-text">使用您自己的 AWS Bedrock 配置。</block>
-  <block id="edf60b9bc6b08bdb2aa52c67c9ff0924" category="list-text">为了获得最佳效果，NetApp 建议您在 Amazon Bedrock 配置中使用 Anthropic Claude Sonnet 4.5 或 4.6</block>
   <block id="4580e55cbed2076f7b001c4793810627" category="list-text">如果您使用客户管理的 Bedrock，请为链接到 Workload Factory IAM 角色的凭据更新 AWS 策略。</block>
   <block id="42f8e0cc53973b95fb8c5ab1b1940d45" category="admonition">为链接到 Workload Factory IAM 角色的凭据向 AWS 策略添加所需的权限。</block>
   <block id="d8180f5e900b1f6f9e24a34bcc5df784" category="list-text">从菜单中，选择*管理* &gt; *设置* &gt; *AI 工具*。</block>
@@ -2334,4 +2295,61 @@
   <block id="0a5a55ef86ce8d6a99addaac01429ff1" category="cell">删除文件系统时移除安全组</block>
   <block id="ce2e385c56a5fe4ee43ddce918ace3d0" category="cell">孤立的安全组</block>
   <block id="129816675b3df3f0fe475cfb20d8f666" category="paragraph">资源范围：安全组修改操作（授权、撤销、删除）仅限于标记为<block ref="ca26362c93e15a413626a4bafd6cc62f" prefix=" " category="inline-code"></block>的资源。</block>
+  <block id="32ea69e1c229fe634c8cd5413fd6dd41" category="paragraph">NetApp Workload Factory 链接可在 Workload Factory 帐户与一个或多个 FSx for ONTAP 文件系统之间创建信任关系和连接。通过链接，您可以直接通过 ONTAP REST API 调用来监控和管理某些无法通过 Amazon FSx for ONTAP API 获得的文件系统功能。</block>
+  <block id="4a4d678331ad42aa31e86f143928ea2a" category="paragraph">链接允许 Workload Factory 执行 Amazon FSx for ONTAP API 原生无法提供的操作。链接可实现高级 ONTAP 功能和自动化，从而增强 FSx for ONTAP 文件系统的管理。</block>
+  <block id="892b610241e0c4cfc8b948322efa605b" category="paragraph">链接提供以下优势：</block>
+  <block id="a54803826a44578c0f96da6069ba8cf8" category="list-text">链接使 NetApp Console 能够将 ONTAP 命令直接发送到您的 FSx for ONTAP 文件系统，提供超出 AWS 本机提供的高级 ONTAP 功能。</block>
+  <block id="55b0a168e75024b6fbeba5b4ef1ee445" category="list-text">链接使用 AWS Lambda 运行代码以响应事件。这种无服务器方法消除了对 VPC 中运行的实例的依赖。</block>
+  <block id="c9ea7d6d61584d4cb7bdc316ea95efb8" category="paragraph">链接使用 AWS Lambda。Lambda 执行代码以响应事件，并自动管理该代码所需的计算资源。您创建的链接是您的 NetApp 帐户的一部分，并与 AWS 帐户相关联。</block>
+  <block id="0498a4deaac1bfa1a8eca083bb273cb5" category="paragraph">创建链接后，您可以将其与一个或多个 FSx for ONTAP 文件系统关联。您可以选择多个文件系统，并在一次操作中将它们与新的或现有链接关联，即使该链接已有其他关联的文件系统。每个文件系统只能与同一个 NetApp 帐户中的一个链接关联。如果您有多个 NetApp 帐户，则可以将单个文件系统与不同 NetApp 帐户下的其他链接关联。</block>
+  <block id="03a7e3559bc6f60c8edc42fff65f32ae" category="paragraph">您可以从 Workload Factory 中“管理”菜单中的“链接”页面创建并关联链接。</block>
+  <block id="20f2906216b54d7f14a3f0373b175b96" category="paragraph">您可以使用 Workload Factory 凭据服务或 AWS Secrets Manager 中存储的凭据对链接进行身份验证。Workload Factory 不支持更改身份验证模式。</block>
+  <block id="e85278ee868fc4ed23c0f3d273e30c13" category="paragraph">Workload Factory 支持 GovCloud 帐户的链接连接。Workload Factory 使用 GovCloud 身份验证密钥，允许通过 GovCloud 批准的机制安全、无代理地访问 FSx for ONTAP 操作。</block>
+  <block id="d87666562d5c54b0e6dd998e6ca8a4b4" category="paragraph">Lambda 执行的每笔交易都会产生费用。由于 Lambda 充当 Workload Factory 和文件系统之间的代理，因此当 Lambda 向文件系统上的 ONTAP REST API 发送请求以及将响应发送回 Workload Factory 时，您都需要付费。</block>
+  <block id="bdfe990b60cfde601a5dd9e5f563624a" category="list-text">用于即时、就地数据克隆的克隆创建和管理</block>
+  <block id="fe7955c813bcb285d155186f5202f3f2" category="list-text">直接来自 ONTAP 的其他指标，例如 ONTAP 版本</block>
+  <block id="8a77fa4e384bb6aadd9db133c6c3d1b4" category="list-text">Storage VM 和集群 LIF 详细信息，包括角色、端点、节点、IP 地址和状态</block>
+  <block id="81a9f96e5c919c4cddd5e8baf33bc31f" category="doc">编辑自定义控制面板标题和描述</block>
+  <block id="e2c2437b93fb3b379ae799b9c5ec87b7" category="paragraph">您可以从仪表板目录或仪表板视图中编辑自定义仪表板的标题和描述，以便在仪表板发生变化时保持其准确性。这两个字段都是必填字段，两个仪表板可以具有相同的标题。</block>
+  <block id="d030448981400ac2939566a8b11f10ec" category="inline-link-macro">了解如何管理自定义仪表板</block>
+  <block id="a0df1d3fd3bf97547f178fc3a2c15747" category="paragraph"><block ref="a0df1d3fd3bf97547f178fc3a2c15747" category="inline-link-macro-rx"></block></block>
+  <block id="e84199af3f0a22cf508c7275319c9d81" category="section-title">将多个 FSx for ONTAP 文件系统与链接相关联</block>
+  <block id="9618a351b6032a7e1eee8e331d0dc5d5" category="paragraph">现在，您可以在一个工作流中将多个 FSx for ONTAP 文件系统与新建或现有链接关联，而无需为每个文件系统重复执行关联操作。您可以通过为每个文件系统输入 ONTAP 凭据，或将相同凭据应用于多个文件系统来验证链接。</block>
+  <block id="cdad6ce692e2082641da7e7892d7c476" category="inline-link-macro">了解如何将链接与 FSx for ONTAP 文件系统关联</block>
+  <block id="f2cb80592d2645e80d96ee47d68c03e3" category="paragraph"><block ref="f2cb80592d2645e80d96ee47d68c03e3" category="inline-link-macro-rx"></block></block>
+  <block id="63cf639eb86d6ae71550aeb0af119206" category="summary">创建 Lambda 链接，将其与 FSx for ONTAP 文件系统关联，并验证链接以连接 Workload Factory 帐户以进行高级 ONTAP 管理。</block>
+  <block id="d1c370c383fb9e0cdae200720c1e4ef6" category="doc">使用 Lambda 链接将 Workload Factory 连接到 FSx for ONTAP</block>
+  <block id="6ad3a9ce1b2d31d12a42b538f06dfc15" category="paragraph">链接需要身份验证。您可以使用存储在 Workload Factory 凭据服务或 AWS Secrets Manager 中的凭据对链接进行身份验证。每个链接仅支持一种身份验证方法。例如，如果您选择使用 AWS Secrets Manager 进行链接身份验证，则以后无法更改身份验证方法。</block>
+  <block id="6464dd718aff688caf47a43c871dc070" category="paragraph">您可以在此工作流程中自动或手动创建链接。如果您有 AWS GovCloud 帐户，则必须手动创建新链接。</block>
+  <block id="80b8fa034ed3270b5896c28e41c000ec" category="list-text">自动：通过 Workload Factory 创建具有自动注册功能的链接。自动创建的链接需要用于 Workload Factory 自动化的令牌。该 CloudFormation 代码有效期较短，最长可达 6 小时。</block>
+  <block id="e91d8452e022e9475ade428f71cafa7d" category="list-text">手动：使用 Codebox 中的 CloudFormation 或 Terraform 创建具有手动注册的链接。此代码会保留，让您有更多时间来完成此操作。在与 Security 和 DevOps 等团队合作时，此选项非常有用，这些团队可能需要首先授予完成链接创建所需的权限。</block>
+  <block id="bac155d54577af5958e3aae28c7a8aa6" category="list-text">决定使用哪个链接创建选项。</block>
+  <block id="b69d4d7c7d904e15073eecc8fc55c671" category="list-text">在 Workload Factory 中，您至少需要一个 FSx for ONTAP 文件系统。要发现 FSx for ONTAP 文件系统，您必须拥有一个 AWS 帐户，该帐户具有 FSx for ONTAP 实例的权限，并且 <block ref="a253a365fdf90416889360c06d5b56a2" category="inline-link-macro-rx"></block> 具有存储管理的 _查看、规划和分析_ 权限。</block>
+  <block id="9b65620a4612f716c396d78c03eeadb9" category="list-text">选择 *Create stack*，然后选择 *Continue*。</block>
+  <block id="bdf4fb4f25e2953da6341f057d36cec0" category="list-text">返回 Workload Factory 界面。该链接与 FSx for ONTAP 文件系统关联。</block>
+  <block id="226e9fdf0775b0c461d68a6b007707c2" category="paragraph">您可以使用 Codebox 中的两个基础架构即代码（IaC）工具创建链接：CloudFormation 或 Terraform。您可以从 AWS CloudFormation 提取链接的 ARN，并将其输入 Workload Factory 控制台。Workload Factory 为您手动注册链接。</block>
+  <block id="6095de82ee2460a908bdcc5bfde1912d" category="list-text">*链接注册*：选择 CloudFormation 或 Terraform，然后按照说明注册链接。</block>
+  <block id="537f362959c97eeae0de132f84d6f3a4" category="list-text">在链接页面中，选择*创建并关联链接*。</block>
+  <block id="99a735671b1f5f11fb7356c491c9fe5e" category="list-text">在关联链接对话框中，为第 1 步（共 3 步）提供以下内容：</block>
+  <block id="ac70f77dfadaae1c53eca707ee39fa43" category="list-text">*AWS 帐户*：选择要关联链接的 AWS 帐户。</block>
+  <block id="cc4fd060592c7f8b84b1124d9f144e9f" category="list-text">*区域*：选择链接的区域。</block>
+  <block id="03871fca9384aa4d57fbc18cd7f18ed6" category="list-text">*VPC*：选择要关联链接的 VPC。</block>
+  <block id="288f41578f50877b0ecfba67b525ff8c" category="list-text">*FSx for ONTAP 文件系统*：选择一个或多个要与链接关联的文件系统。</block>
+  <block id="7c37a5c292d2c11f3916e24a93e93035" category="list-text">选择*继续*执行第 2 步（共 3 步）。</block>
+  <block id="20b7a7edd1403029949573b59cfe19bd" category="list-text">为第 2 步（共 3 步）提供以下内容：</block>
+  <block id="72885bfdaf0bf889a722c14a535c36b9" category="list-text">选择*关联现有链接*。</block>
+  <block id="6c4a383e4cafa6058c71c42988771439" category="list-text">*链接名称*：选择链接。</block>
+  <block id="dcd2960e88e14e0e1ccee6775e209177" category="list-text">选择*继续*执行第 3 步（共 3 步）。</block>
+  <block id="d1378c48d939210602be869a2ccd9177" category="list-text">选择身份验证模式。输入每个文件系统的身份验证模式详细信息。</block>
+  <block id="d91da6e1a5a3d154af719fb3020a3b21" category="list-text">*Workload Factory*：输入密码两次。</block>
+  <block id="f0d1286b5131549500afbbd8e1e44773" category="list-text">*AWS Secrets Manager*：输入密钥 ARN。</block>
+  <block id="1054e7cee5045661c2dae3afe8f146e4" category="list-text">选择 *Authenticate*。</block>
+  <block id="c28ad881b4f0dbf4d9e80b7c77a541a6" category="paragraph">该链接与 FSx for ONTAP 文件系统相关联。您可以执行高级 ONTAP 操作。</block>
+  <block id="6ef7b946ec697d64cc3d52c185a8c851" category="paragraph">*解决方案*：在 AWS Secrets Manager 中，提供可对 FSx for ONTAP 文件系统进行身份验证的凭据。</block>
+  <block id="4a9f7350b8d8500b00182c8cc25bdd54" category="paragraph">Workload Factory 包括几项增强体验的 AI 驱动功能，例如 Ask Me、AI 代理、自定义仪表板、自定义规则以及针对 EMS、数据库日志和延迟的分析器。</block>
+  <block id="6347580b91437dcd5e409f814f3c41b2" category="list-text">为了获得最佳效果，NetApp 建议在 Amazon Bedrock 配置中使用最新的 Anthropic Claude Sonnet 模型</block>
+  <block id="775e9862761f60679819314144292794" category="summary">查看 NetApp Workload Factory 管理的新功能和增强功能，包括云提供商凭据和 Codebox 更新。</block>
+  <block id="da7b2da140d9757be76296d994af442d" category="doc">NetApp Workload Factory 管理中的新增功能</block>
+  <block id="f29eac2b12d8a9a2befbbe2675f2fa0f" category="paragraph">了解 NetApp Workload Factory 中的新增和增强管理功能，例如云提供商凭据和 Codebox，以便在设置和管理 Workload Factory 时利用新功能。</block>
+  <block id="5fd02484bbe1124b48ec6e3c36e522cb" category="section-title">2026年11月26日</block>
 </blocks>

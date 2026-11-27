@@ -1,0 +1,21 @@
+= 编辑自定义控制面板标题和描述
+:allow-uri-read: 
+
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== 编辑自定义控制面板标题和描述
+
+您可以从仪表板目录或仪表板视图中编辑自定义仪表板的标题和描述，以便在仪表板发生变化时保持其准确性。这两个字段都是必填字段，两个仪表板可以具有相同的标题。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["了解如何管理自定义仪表板"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== 将多个 FSx for ONTAP 文件系统与链接相关联
+
+现在，您可以在一个工作流中将多个 FSx for ONTAP 文件系统与新建或现有链接关联，而无需为每个文件系统重复执行关联操作。您可以通过为每个文件系统输入 ONTAP 凭据，或将相同凭据应用于多个文件系统来验证链接。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["了解如何将链接与 FSx for ONTAP 文件系统关联"]
